@@ -54,6 +54,13 @@ export default function HomePage() {
     setLoading(false);
   };
 
+  // ลบแมตช์ออกจากระบบ
+  const deleteMatch = async (id: string, p1: string, p2: string) => {
+    if (!confirm(`ต้องการลบแมตช์ "${p1} vs ${p2}" ใช่หรือไม่?`)) return;
+    await supabase.from('matches').delete().eq('id', id);
+    fetchMatches();
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white p-6">
       <div className="max-w-3xl mx-auto flex flex-col gap-8">
@@ -126,7 +133,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* ปุ่มกดเปิดใช้งานในคลิกเดียว */}
+                {/* ปุ่มกดเปิดใช้งานในคลิกเดียว + ปุ่มลบ */}
                 <div className="flex items-center gap-2">
                   <a
                     href={`/control/${m.id}`}
@@ -142,6 +149,13 @@ export default function HomePage() {
                   >
                     📺 เปิดแถบไลฟ์ (OBS)
                   </a>
+                  <button
+                    onClick={() => deleteMatch(m.id, m.player1_name, m.player2_name)}
+                    className="bg-rose-950/60 hover:bg-rose-900 text-rose-300 text-sm font-semibold px-3 py-2 rounded-lg border border-rose-800/50 transition cursor-pointer"
+                    title="ลบแมตช์"
+                  >
+                    🗑️
+                  </button>
                 </div>
               </div>
             ))
